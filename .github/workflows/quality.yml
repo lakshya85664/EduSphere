@@ -1,0 +1,38 @@
+name: EduSphere quality
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: mkdir -p evidence
+      - run: npm ci
+      - run: set -o pipefail; npm test | tee evidence/node.txt
+      - run: npm run build
+      - run: python -m pip install -r analytics/requirements.txt
+      - run: set -o pipefail; cd analytics && python -m pytest -q | tee ../evidence/python.txt
+      - run: npm audit --audit-level=high
+      - run: python scripts/contracts.py && git diff --exit-code docs/openapi.json docs/postman.json
+      - run: python setup.py && docker compose up -d --build --wait
+      - run: curl -fsS http://localhost:3400/api/v1/health
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          set -o pipefail
+          export DEMO_PASSWORD="$(sed -n 's/^DEMO_PASSWORD=//p' .env)"
+          python tests/browser.py | tee evidence/browser.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edusphere-checks
+          path: evidence/
+      - if: always()
+        run: docker compose down

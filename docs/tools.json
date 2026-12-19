@@ -1,0 +1,36 @@
+[
+  {
+    "name": "read_progress",
+    "description": "Read own enrolled course lesson progress",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cid": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "cid"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_assessment",
+    "description": "Read own course attempt counts and pass state",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cid": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "cid"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

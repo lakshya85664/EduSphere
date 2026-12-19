@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test tests/*.test.mjs
+
+✔ anonymous denied (121.762927ms)
+✔ enrollment and sequential access (310.326529ms)
+✔ quiz validation and pass gate (184.873878ms)
+✔ grade and revoke certificate (230.545416ms)
+✔ human approval and replay protection (195.036491ms)
+✔ ownership, prerequisites, sandbox and deadline (265.300628ms)
+✔ tutor rejects other courses (20.917214ms)
+✔ MCP constrained tools and tenant guard (78.642399ms)
+✔ revision, resource authorization, and job creation (182.228423ms)
+✔ idempotent attempts and closure after limit (124.23426ms)
+✔ delivery drains once and operations is admin-only (186.539946ms)
+✔ signed sandbox event and replay (46.625335ms)
+✔ two upgrades preserve a Batch 01 enrollment and attempts (6229.799515ms)
+✔ Batch 02 migration preserves existing approved plan and quiz history (2750.537703ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9707.835424

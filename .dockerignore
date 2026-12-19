@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.git
+evidence
+*.log
+__pycache__
+
+verification
+backups
+*.dump

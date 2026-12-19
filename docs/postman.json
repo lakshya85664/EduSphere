@@ -1,0 +1,502 @@
+{
+  "info": {
+    "name": "EduSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3400"
+    },
+    {
+      "key": "password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Database health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/health"
+      }
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"learner\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Revoke session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Rotate account password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current\": \"{{password}}\",\n  \"next\": \"{{newPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Course catalog and scoped progress",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/studio"
+      }
+    },
+    {
+      "name": "Publish course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Demo course\",\n  \"topic\": \"Engineering\",\n  \"lessons\": [\n    \"Variables \\u2022 Store values\"\n  ],\n  \"question\": \"What stores values?\",\n  \"choices\": [\n    \"Variable\",\n    \"Query\",\n    \"None\"\n  ],\n  \"answer\": 0,\n  \"task\": \"Explain variables\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Read editable revision",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/author/1"
+      }
+    },
+    {
+      "name": "Revise unenrolled course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/author/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Demo course\",\n  \"topic\": \"Engineering\",\n  \"lessons\": [\n    \"Variables \\u2022 Store values\"\n  ],\n  \"question\": \"What stores values?\",\n  \"choices\": [\n    \"Variable\",\n    \"Query\",\n    \"None\"\n  ],\n  \"answer\": 0,\n  \"task\": \"Explain variables\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Learning action (enroll, complete, attempt, submit, grade)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          }
+        ],
+        "url": "{{base}}/api/v1/courses/1/{{action}}"
+      }
+    },
+    {
+      "name": "enroll",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/courses/1/enroll",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sandbox\": false}"
+        }
+      }
+    },
+    {
+      "name": "complete",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/courses/1/complete",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"index\": 0}"
+        }
+      }
+    },
+    {
+      "name": "attempt",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/courses/1/attempt",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"choice\": 1, \"key\": \"{{requestId}}\"}"
+        }
+      }
+    },
+    {
+      "name": "submit",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/courses/1/submit",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"body\": \"Example response\"}"
+        }
+      }
+    },
+    {
+      "name": "grade",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/courses/1/grade",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"uid\": 1, \"accuracy\": 60, \"score\": 85, \"feedback\": \"Good indexing\"}"
+        }
+      }
+    },
+    {
+      "name": "Set enrollment conditions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/policy",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cid\": 2,\n  \"prerequisite\": 1,\n  \"deadline\": null,\n  \"paid\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Scoped analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/insights"
+      }
+    },
+    {
+      "name": "Ask about unlocked lessons",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/tutor",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cid\": 1,\n  \"question\": \"variables\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Record tutor feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"helpful\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Propose study plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/coach",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cid\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Review proposed plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/decision",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"approve\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Inbox and coaching queue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/messages"
+      }
+    },
+    {
+      "name": "List course resources",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/resources/1"
+      }
+    },
+    {
+      "name": "Publish text resource",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/resources/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"guide.txt\",\n  \"content\": \"Study guide\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Download authorized file",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/file/{{id}}"
+      }
+    },
+    {
+      "name": "Download deadline event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/calendar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cid\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Own sandbox mailbox",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/deliveries"
+      }
+    },
+    {
+      "name": "MCP JSON-RPC tools",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/mcp",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Signed mock receipt notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Edu",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/api/v1/webhooks/payment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event\": \"{{id}}\",\n  \"receipt\": \"{{receipt}}\",\n  \"ts\": 0\n}"
+        }
+      }
+    },
+    {
+      "name": "Operational measures",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/v1/metrics"
+      }
+    }
+  ]
+}
